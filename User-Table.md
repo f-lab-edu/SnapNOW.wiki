@@ -51,7 +51,7 @@
 - name: 사용자 이름
 - given_name: 이름(이름 부분)
 - family_name: 성(성 부분)
-- picture: 프로필 사진
+- picture: 프로필 사진 url
 - locale: 언어 및 지역 설정
 주의: 사용자가 동의하지 않으면 선택적 정보는 받을 수 없습니다. 이 경우 필수 정보만 제공됩니다.
 
@@ -94,6 +94,17 @@
 - birthday: 생일
 - age: 나이대
 
+### 결론
+
+id는 SNS 로그인 시 필수로 저장하고, 나머지 필드에 대해서는 모두 optional하게 받는다.
+
+### 고민
+
+이때 profile url을 갖는 경우 어떻게 처리할까?
+유저 프로필은 빈번하게 조회되고, file을 조인하는 게 아니라 profile url만을 보내도 될 듯하다.
+다만 이 경우 프로필 파일에 대한 정보를 db에 어떻게 저장할까?
+width, height, mimetype을 어떻게 저장할지 고민해봐야할 것 같다.
+
 
 # 테이블 설계
 
@@ -120,9 +131,10 @@
 
 유저 프로필 조회 시 뜨는 정보들을 담는다. sns 상에서 유저에 대해 보여지는 default 정보라고 생각하면 된다.
 
-- user_name
-- full_name
+- user_name: 계정 이름이다. 영어와 숫자, _만 사용 가능하다.
+- full_name: 사람들에게 알려진 이름이다.
 - biography
+- profile_image_url: 프로필 이미지의 url이다. 프로필 조회 시 편의성을 위해 직접 컬럼으로 갖는다. 단 이에 대한 정합성을 지키기 위한 로직이 필요하다.
 
 
 ## user_settings
